@@ -2,12 +2,16 @@
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust"/>
   <img src="https://img.shields.io/badge/Tokio-async-blue?style=for-the-badge" alt="Tokio"/>
   <img src="https://img.shields.io/badge/Axum-HTTP-green?style=for-the-badge" alt="Axum"/>
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License"/>
+  <img src="https://img.shields.io/badge/License-FSL--1.1--ALv2-orange?style=for-the-badge" alt="License"/>
 </p>
 
-# NeuRust
+# NeuroRust Gate
+
+> Part of the **NeuroRust** family by RoutineCrew — [neurorust-gate](https://github.com/routinecrew/neurorust-gate) · [neurorust-guardian](https://github.com/routinecrew/neurorust-guardian) · [neurorust-entangle](https://github.com/routinecrew/neurorust-entangle) · [neurorust-rox](https://github.com/routinecrew/neurorust-rox) · [neurorust-mtrx](https://github.com/routinecrew/neurorust-mtrx)
 
 > **The Intelligent Rust Gateway for Nano-second AI Routing**
+
+> **현재 상태 (2026-12):** 개발 중. 보안 레이어(PII 마스킹·Prompt Guard·감사 로그)는 `neurust-intel` 모듈로 구현돼 있지만 아직 게이트웨이 요청 경로에 연결되지 않았습니다. 아래 성능 수치는 측정값이 아니라 목표치입니다.
 
 OpenAI, Anthropic, 그리고 모든 LLM API를 하나의 엔드포인트로 통합하는 **고성능 AI Gateway**.
 단순 프록시가 아닌, 요청을 이해하고 최적의 경로를 찾는 **지능형 라우터**.
@@ -17,7 +21,7 @@ Your App  ──→  NeuRust  ──→  OpenAI
                   │       ──→  Anthropic
                   │       ──→  Ollama / vLLM / Any OpenAI-compatible
                   │
-                  ├── 캐싱으로 비용 70% 절감
+                  ├── 캐싱으로 비용 절감
                   ├── 자동으로 가장 빠르고 저렴한 모델 선택
                   ├── PII 자동 마스킹 (개인정보 유출 방지)
                   └── 실시간 비용 추적 & 월말 예측
@@ -30,10 +34,10 @@ Your App  ──→  NeuRust  ──→  OpenAI
 | | 기존 프록시 | **NeuRust** |
 |---|---|---|
 | **언어** | Go / Python / Node.js | **Rust** — zero-cost abstractions, no GC |
-| **지연** | 10~50ms 오버헤드 | **< 1ms** 오버헤드 (나노초 라우팅) |
+| **지연** | 10~50ms 오버헤드 | **< 1ms** 오버헤드 목표 (측정 전) |
 | **캐싱** | 단순 키-값 | **2단계**: Exact Hash → Semantic 유사도 |
 | **라우팅** | 수동 설정 | **Multi-Armed Bandit** 자동 최적화 |
-| **보안** | 별도 서비스 | **빌트인**: PII 마스킹 + Prompt Injection 방어 |
+| **보안** | 별도 서비스 | **모듈 구현**: PII 마스킹 + Prompt Injection 방어 (게이트웨이 요청 경로 연결 작업 중) |
 | **비용** | 로그 분석 | **실시간 추적** + 신뢰구간 포함 월말 예측 |
 | **배포** | 의존성 다수 | **단일 바이너리** (3MB, Docker 이미지 10MB) |
 
@@ -303,11 +307,11 @@ observability:
 | Feature | NeuRust | LiteLLM | Helicone | TensorZero |
 |---------|---------|---------|----------|------------|
 | Language | Rust | Python | TS/Node | Rust |
-| Latency overhead | < 1ms | 10-50ms | 20-100ms | 1-5ms |
+| Latency overhead | < 1ms (target) | 10-50ms | 20-100ms | 1-5ms |
 | Semantic cache | Built-in | Plugin | No | No |
 | Cost routing (Bandit) | Built-in | No | No | Built-in |
-| PII masking | Built-in | No | No | No |
-| Prompt guard | Built-in | No | No | No |
+| PII masking | Module (wiring in progress) | No | No | No |
+| Prompt guard | Module (wiring in progress) | No | No | No |
 | Cost forecasting | Built-in | No | Dashboard | No |
 | Single binary | Yes | No | No | Yes |
 | Feature flags | Yes | N/A | N/A | No |
@@ -333,7 +337,13 @@ cargo test --workspace --features full
 
 ## License
 
-MIT
+[Functional Source License 1.1, Apache 2.0 Future License (FSL-1.1-ALv2)](LICENSE.md)
+
+- You may use, copy, modify and redistribute this software for any purpose **other than a Competing Use** — internal use, non-commercial education and research, and professional services to licensees are all permitted.
+- A **Competing Use** is making the software available to others in a commercial product or service that substitutes for it or offers substantially similar functionality.
+- Each version automatically becomes available under the Apache License 2.0 two years after it is released.
+- Code published before this license change remains under the license it was published with.
+- For commercial licensing, contact RoutineCrew.
 
 ---
 

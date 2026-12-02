@@ -1,5 +1,5 @@
 [package]
-name = "neurust"
+name = "neurorust-gate"
 version = "0.1.0"
 edition = "2021"
 description = "The Intelligent Rust Gateway for Nano-second AI Routing"

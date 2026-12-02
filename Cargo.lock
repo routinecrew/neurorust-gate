@@ -2255,7 +2255,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "neurust"
+name = "neurorust-gate"
 version = "0.1.0"
 dependencies = [
  "anyhow",
