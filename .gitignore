@@ -11,3 +11,6 @@ skills/
 NeuRust_System_Design.md
 PARALLEL_DEV_GUIDE.md
 run-agents.sh
+
+# fastembed 모델 캐시(실행 부산물)
+.fastembed_cache/
